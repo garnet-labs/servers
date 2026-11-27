@@ -1,0 +1,28 @@
+name: Filesystem on Linux
+
+on:
+  push:
+    branches: [ci-linux-filesystem]
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  filesystem:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: garnet-org/action@v2.6.0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Install dependencies
+        run: npm ci --workspace src/filesystem --include-workspace-root
+      - name: Run filesystem tests
+        working-directory: src/filesystem
+        run: npm test
